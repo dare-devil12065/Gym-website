@@ -1,0 +1,106 @@
+.facility {
+  padding: var(--space-24) 0;
+  background: var(--color-bg-base);
+}
+
+.facility__header {
+  max-width: 640px;
+  margin-bottom: var(--space-12);
+}
+
+.facility__title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: var(--space-4);
+}
+
+.facility__sub {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+/* === PHOTO GRID === */
+.facility__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.facility__shot {
+  position: relative;
+  overflow: hidden;
+}
+.facility__shot--large {
+  grid-row: 1 / 3;
+}
+.facility__shot--small {
+  /* stacks in the right column */
+}
+
+.facility__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 220px;
+  transition: transform 600ms var(--ease-premium);
+}
+.facility__shot:hover img {
+  transform: scale(1.04);
+}
+
+.facility__shot-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: var(--space-4) var(--space-5);
+  background: linear-gradient(to top, rgba(10,10,10,0.85), transparent);
+  opacity: 0;
+  transition: opacity var(--duration-base) ease;
+}
+.facility__shot:hover .facility__shot-overlay { opacity: 1; }
+.facility__shot-overlay span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* === HIGHLIGHTS === */
+.facility__highlights {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.facility__highlight-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-6);
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  transition: border-color var(--duration-base) ease;
+}
+.facility__highlight-item:hover { border-color: var(--color-border-hover); }
+.facility__highlight-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .facility__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .facility__shot--large { grid-row: auto; }
+  .facility__highlights { grid-template-columns: 1fr; }
+}
